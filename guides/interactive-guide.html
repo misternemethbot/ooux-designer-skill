@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OOUX Designer — Interactive Guide</title>
+<style>
+  :root {
+    --bg: #0f0f14;
+    --surface: #18181f;
+    --surface2: #22222c;
+    --border: #2e2e3a;
+    --text: #e8e8f0;
+    --muted: #8888a0;
+    --accent: #7c6af7;
+    --accent2: #a78bfa;
+    --core: #6366f1;
+    --supporting: #8b5cf6;
+    --reference: #64748b;
+    --cta: #06b6d4;
+    --attr: #10b981;
+    --rel: #f59e0b;
+    --danger: #ef4444;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1a1030 0%, #0f0f1a 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,106,247,.15) 0%, transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(124,106,247,.15);
+    border: 1px solid rgba(124,106,247,.35);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  header p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+  .header-chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+  }
+  .chip {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .chip-o { background: rgba(99,102,241,.12); border-color: rgba(99,102,241,.4); color: #818cf8; }
+  .chip-r { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.4); color: #fbbf24; }
+  .chip-c { background: rgba(6,182,212,.12); border-color: rgba(6,182,212,.4); color: #22d3ee; }
+  .chip-a { background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.4); color: #34d399; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+  /* ── MAIN ── */
+  main { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .icon-box {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-o { background: rgba(99,102,241,.15); }
+  .icon-r { background: rgba(245,158,11,.15); }
+  .icon-c { background: rgba(6,182,212,.15); }
+  .icon-a { background: rgba(16,185,129,.15); }
+  .icon-tip { background: rgba(124,106,247,.15); }
+
+  h2 { font-size: 22px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+  h3 { font-size: 16px; font-weight: 700; color: var(--text); }
+  p { color: #b0b0c8; font-size: 15px; margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── PHASE BADGES ── */
+  .phase-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: #c0c0d8;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tag-core { background: rgba(99,102,241,.2); color: #818cf8; }
+  .tag-supporting { background: rgba(139,92,246,.2); color: #c4b5fd; }
+  .tag-reference { background: rgba(100,116,139,.2); color: #94a3b8; }
+  .tag-11 { background: rgba(245,158,11,.15); color: #fbbf24; }
+  .tag-1m { background: rgba(6,182,212,.15); color: #22d3ee; }
+  .tag-mm { background: rgba(239,68,68,.15); color: #f87171; }
+  .tag-create { background: rgba(16,185,129,.15); color: #34d399; }
+  .tag-read { background: rgba(99,102,241,.15); color: #818cf8; }
+  .tag-update { background: rgba(245,158,11,.15); color: #fbbf24; }
+  .tag-delete { background: rgba(239,68,68,.15); color: #f87171; }
+  .tag-transition { background: rgba(6,182,212,.15); color: #22d3ee; }
+
+  /* ── CODE ── */
+  pre {
+    background: #0c0c12;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 16px 0;
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+  }
+  code { color: #c0c0d8; }
+  .kw { color: #818cf8; }
+  .str { color: #34d399; }
+  .cm { color: #555570; }
+  .ty { color: #fbbf24; }
+  .fn { color: #22d3ee; }
+  .op { color: #f87171; }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 3px solid;
+  }
+  .callout-tip {
+    background: rgba(124,106,247,.08);
+    border-color: var(--accent);
+  }
+  .callout-warn {
+    background: rgba(245,158,11,.08);
+    border-color: #f59e0b;
+  }
+  .callout-danger {
+    background: rgba(239,68,68,.08);
+    border-color: var(--danger);
+  }
+  .callout-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .callout-tip .callout-label { color: var(--accent2); }
+  .callout-warn .callout-label { color: #fbbf24; }
+  .callout-danger .callout-label { color: #f87171; }
+  .callout p { margin: 0; font-size: 14px; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #b0b0c8;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '○';
+    color: var(--muted);
+    flex-shrink: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  /* ── ORCA FLOW ── */
+  .orca-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  @media (max-width: 600px) {
+    .orca-flow { grid-template-columns: repeat(2, 1fr); }
+  }
+  .orca-card {
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .orca-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .orca-card .letter {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .orca-card .word { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .orca-card .desc { font-size: 12px; color: var(--muted); }
+  .orca-o { background: rgba(99,102,241,.08); border-color: rgba(99,102,241,.3); }
+  .orca-o .letter { color: #818cf8; }
+  .orca-r { background: rgba(245,158,11,.08); border-color: rgba(245,158,11,.3); }
+  .orca-r .letter { color: #fbbf24; }
+  .orca-c { background: rgba(6,182,212,.08); border-color: rgba(6,182,212,.3); }
+  .orca-c .letter { color: #22d3ee; }
+  .orca-a { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.3); }
+  .orca-a .letter { color: #34d399; }
+
+  /* ── PROMPT BUILDER ── */
+  .prompt-builder {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 20px 0;
+  }
+  label { font-size: 13px; font-weight: 600; color: var(--muted); display: block; margin-bottom: 8px; }
+  select, input[type=text], textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s;
+  }
+  select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 80px; resize: vertical; }
+  .prompt-output {
+    background: #0c0c12;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    font-size: 14px;
+    color: #a0a0c0;
+    margin-top: 16px;
+    white-space: pre-wrap;
+    font-family: 'Fira Code', monospace;
+    min-height: 60px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #9580ff; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+  /* ── MISTAKES GRID ── */
+  .mistake-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  @media (max-width: 600px) { .mistake-grid { grid-template-columns: 1fr; } }
+  .mistake-item {
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border-left: 3px solid var(--danger);
+  }
+  .mistake-item h4 { font-size: 13px; font-weight: 700; color: #f87171; margin-bottom: 4px; }
+  .mistake-item p { font-size: 13px; margin: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  /* Copy toast */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s;
+    z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+  ul.list { padding-left: 20px; }
+  ul.list li { color: #b0b0c8; font-size: 14px; margin-bottom: 6px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">Open Source Skill</div>
+  <h1>OOUX Designer</h1>
+  <p>Apply Object-Oriented UX principles with AI using the ORCA framework — model your system before you design a single screen.</p>
+  <div class="header-chips">
+    <span class="chip chip-o">Objects</span>
+    <span class="chip chip-r">Relationships</span>
+    <span class="chip chip-c">CTAs</span>
+    <span class="chip chip-a">Attributes</span>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-tab active" onclick="show('overview')">Overview</button>
+  <button class="nav-tab" onclick="show('objects')">Objects</button>
+  <button class="nav-tab" onclick="show('relationships')">Relationships</button>
+  <button class="nav-tab" onclick="show('ctas')">CTAs</button>
+  <button class="nav-tab" onclick="show('attributes')">Attributes</button>
+  <button class="nav-tab" onclick="show('prompts')">Prompt Builder</button>
+  <button class="nav-tab" onclick="show('example')">Full Example</button>
+  <button class="nav-tab" onclick="show('mistakes')">Mistakes</button>
+</nav>
+
+<main>
+
+  <!-- ░░ OVERVIEW ░░ -->
+  <section id="overview" class="section active">
+    <h2>What is OOUX?</h2>
+    <p>Object-Oriented UX is a methodology created by <strong>Sophia Prater</strong> that asks designers to identify and model the core "objects" — the nouns — of a system <em>before</em> designing any UI flows or screens.</p>
+    <p>The <strong>ORCA framework</strong> is the four-step process for doing this systematically.</p>
+
+    <div class="orca-flow">
+      <div class="orca-card orca-o" onclick="show('objects')">
+        <div class="letter">O</div>
+        <div class="word">Objects</div>
+        <div class="desc">The nouns in your system</div>
+      </div>
+      <div class="orca-card orca-r" onclick="show('relationships')">
+        <div class="letter">R</div>
+        <div class="word">Relationships</div>
+        <div class="desc">How objects connect</div>
+      </div>
+      <div class="orca-card orca-c" onclick="show('ctas')">
+        <div class="letter">C</div>
+        <div class="word">CTAs</div>
+        <div class="desc">What users can do</div>
+      </div>
+      <div class="orca-card orca-a" onclick="show('attributes')">
+        <div class="letter">A</div>
+        <div class="word">Attributes</div>
+        <div class="desc">Object properties</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-box icon-tip">💡</div>
+        <h3>Why start with objects?</h3>
+      </div>
+      <p>Most teams jump straight to wireframes and user flows. OOUX slows this down intentionally — if you don't know what your objects are, you end up designing screens around assumptions that break as the product grows.</p>
+      <p>Objects become your database tables, your API endpoints, and your UI components. Getting them right early saves enormous rework.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-box icon-tip">🤖</div>
+        <h3>Using this skill with AI</h3>
+      </div>
+      <p>This open-source skill gives AI assistants (Claude, Cascade, GPT-4, etc.) the full ORCA methodology as importable instructions. The AI can then lead you through all four phases with tables, diagrams, and database-ready outputs.</p>
+      <div class="callout callout-tip">
+        <div class="callout-label">Quick Start Prompts</div>
+        <p>"Apply OOUX to a recipe sharing app"<br>
+        "Create an ORCA diagram for a project management tool"<br>
+        "Model the objects in this PRD: [paste your brief]"</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">The Full Workflow</h3>
+      <ul class="checklist">
+        <li>Phase 0 — Discovery: Gather product brief, users, goals</li>
+        <li>Phase 1 — Objects: Identify Core, Supporting, and Reference objects</li>
+        <li>Phase 2 — Relationships: Map cardinality between all objects</li>
+        <li>Phase 3 — CTAs: List all user actions per object</li>
+        <li>Phase 4 — Attributes: Define all properties per object</li>
+        <li>Implementation — Map object model to UI, API, and database</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ░░ OBJECTS ░░ -->
+  <section id="objects" class="section">
+    <div class="phase-badge" style="background:rgba(99,102,241,.1);color:#818cf8;border:1px solid rgba(99,102,241,.3)">Phase 1 · Objects</div>
+    <h2>Identifying Objects</h2>
+    <p>Objects are the "things" in your system — the nouns. They're the entities that users interact with, create, manage, or consume.</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Three Types of Objects</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-core">Core</span></td>
+              <td>Central to the system's purpose. The main things users manage.</td>
+              <td>Order, Project, Post, Task, Listing</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-supporting">Supporting</span></td>
+              <td>Enables or describes core objects. Often secondary entities.</td>
+              <td>Tag, Comment, Status, Attachment, Review</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-reference">Reference</span></td>
+              <td>External or lookup data. Usually not created by end users.</td>
+              <td>Category, Country, Template, Currency, Role</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-box icon-o">🔍</div>
+        <h3>How to Find Objects</h3>
+      </div>
+      <p>Scan your product brief or PRD for <strong>nouns</strong>. Every noun is a candidate object. Then ask:</p>
+      <ul class="list">
+        <li>Does this noun have its own attributes? (If yes — likely an object)</li>
+        <li>Does this noun have its own lifecycle? (Created, modified, deleted)</li>
+        <li>Do users interact with this thing directly?</li>
+        <li>Can this exist independently, or only as part of another object?</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-label">Watch Out For</div>
+      <p>UI nouns are <strong>not</strong> objects. "Dashboard", "Settings Page", "Modal", "Feed" — these are screens, not objects. The question to ask is: <em>What data is this screen showing?</em> That data is your object.</p>
+    </div>
+
+    <div class="callout callout-danger">
+      <div class="callout-label">Action Objects (Common Mistake)</div>
+      <p>"Login" is not an object — it's a CTA on a <strong>User</strong>. "Search" is not an object — it's a CTA. Verbs disguised as nouns will pollute your object model.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 14px">Example: Blog Platform Objects</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Post</td><td><span class="tag tag-core">Core</span></td><td>The primary content unit users create and publish</td></tr>
+            <tr><td>User</td><td><span class="tag tag-core">Core</span></td><td>Anyone with an account — author or reader</td></tr>
+            <tr><td>Comment</td><td><span class="tag tag-supporting">Supporting</span></td><td>Reader response attached to a Post</td></tr>
+            <tr><td>Tag</td><td><span class="tag tag-supporting">Supporting</span></td><td>Keyword attached to Posts for discovery</td></tr>
+            <tr><td>Category</td><td><span class="tag tag-reference">Reference</span></td><td>High-level topic grouping, usually admin-managed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ RELATIONSHIPS ░░ -->
+  <section id="relationships" class="section">
+    <div class="phase-badge" style="background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.3)">Phase 2 · Relationships</div>
+    <h2>Mapping Relationships</h2>
+    <p>Relationships define how objects connect. They map directly to foreign keys and junction tables in your database — so getting them right matters.</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Cardinality Types</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Meaning</th><th>Example</th><th>DB Pattern</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-11">1:1</span></td>
+              <td>One instance of A relates to exactly one instance of B</td>
+              <td>User → Profile</td>
+              <td>Foreign key on either table</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-1m">1:M</span></td>
+              <td>One instance of A relates to many instances of B</td>
+              <td>User → Posts</td>
+              <td>Foreign key on the "many" table</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-mm">M:M</span></td>
+              <td>Many instances of A relate to many instances of B</td>
+              <td>Posts ↔ Tags</td>
+              <td>Junction/pivot table</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-box icon-r">❓</div>
+        <h3>Key Questions to Ask</h3>
+      </div>
+      <ul class="list">
+        <li>Can [Object A] exist without [Object B]? (Determines dependency)</li>
+        <li>If I delete [Object A], what happens to its related [Object B]s?</li>
+        <li>Who "owns" this relationship — which object is the parent?</li>
+        <li>Can a [Object B] belong to more than one [Object A]?</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Example: Blog Platform Relationships</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object A</th><th>Relationship</th><th>Object B</th><th>Cardinality</th><th>On Delete</th></tr></thead>
+          <tbody>
+            <tr><td>User</td><td>creates many</td><td>Post</td><td><span class="tag tag-1m">1:M</span></td><td>Archive posts</td></tr>
+            <tr><td>Post</td><td>belongs to</td><td>Category</td><td><span class="tag tag-1m">1:M</span></td><td>Uncategorize</td></tr>
+            <tr><td>Post</td><td>has many</td><td>Comment</td><td><span class="tag tag-1m">1:M</span></td><td>Delete comments</td></tr>
+            <tr><td>User</td><td>writes many</td><td>Comment</td><td><span class="tag tag-1m">1:M</span></td><td>Anonymize</td></tr>
+            <tr><td>Post</td><td>tagged with many</td><td>Tag</td><td><span class="tag tag-mm">M:M</span></td><td>Remove tag links</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:12px">Mermaid Diagram Output</h3>
+      <p>The OOUX skill generates Mermaid diagrams for developer handoff:</p>
+      <pre><code><span class="kw">graph</span> LR
+  <span class="ty">User</span>[👤 User] <span class="op">-->|</span><span class="str">creates many</span><span class="op">|</span> <span class="ty">Post</span>[📝 Post]
+  <span class="ty">Post</span> <span class="op">-->|</span><span class="str">belongs to</span><span class="op">|</span> <span class="ty">Category</span>[🏷️ Category]
+  <span class="ty">Post</span> <span class="op">-->|</span><span class="str">has many</span><span class="op">|</span> <span class="ty">Comment</span>[💬 Comment]
+  <span class="ty">User</span> <span class="op">-->|</span><span class="str">writes many</span><span class="op">|</span> <span class="ty">Comment</span>
+  <span class="ty">Post</span> <span class="op">-->|</span><span class="str">tagged with</span><span class="op">|</span> <span class="ty">Tag</span>[🔖 Tag]</code></pre>
+      <div class="callout callout-tip">
+        <div class="callout-label">Tip</div>
+        <p>Validate your Mermaid at <a href="https://mermaid.live" target="_blank" style="color:var(--accent2)">mermaid.live</a> before adding it to your handoff docs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CTAs ░░ -->
+  <section id="ctas" class="section">
+    <div class="phase-badge" style="background:rgba(6,182,212,.1);color:#22d3ee;border:1px solid rgba(6,182,212,.3)">Phase 3 · CTAs</div>
+    <h2>Calls to Action</h2>
+    <p>CTAs are the verbs in your system — the actions users perform on objects. Every CTA maps to an HTTP method in your API and a button or interaction in your UI.</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">CTA Categories</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Description</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-create">Create</span></td><td>Bring a new object into existence</td><td>Write Post, Add Task, Register</td></tr>
+            <tr><td><span class="tag tag-read">Read/View</span></td><td>Access or display an object</td><td>View Post, Preview Draft, List Orders</td></tr>
+            <tr><td><span class="tag tag-update">Update</span></td><td>Modify an existing object's attributes</td><td>Edit Post, Update Status, Rename</td></tr>
+            <tr><td><span class="tag tag-delete">Delete/Archive</span></td><td>Remove or hide an object</td><td>Delete, Archive, Soft-delete</td></tr>
+            <tr><td><span class="tag tag-transition">Transition</span></td><td>Move object through a state machine</td><td>Publish, Submit for Review, Close</td></tr>
+            <tr><td><span class="tag tag-11">Relate</span></td><td>Connect to or disconnect from another object</td><td>Tag, Assign, Follow, Share</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Example: Blog Platform CTAs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>CTAs</th><th>Role Restrictions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Post</td>
+              <td>
+                <span class="tag tag-create">Create</span>
+                <span class="tag tag-read">View</span>
+                <span class="tag tag-update">Edit</span>
+                <span class="tag tag-delete">Archive</span>
+                <span class="tag tag-transition">Publish</span>
+                <span class="tag tag-transition">Unpublish</span>
+              </td>
+              <td>Only author or admin can Edit/Archive</td>
+            </tr>
+            <tr>
+              <td>Comment</td>
+              <td>
+                <span class="tag tag-create">Write</span>
+                <span class="tag tag-update">Edit</span>
+                <span class="tag tag-delete">Delete</span>
+                <span class="tag tag-11">Flag</span>
+              </td>
+              <td>Only commenter can Edit; admin can Delete</td>
+            </tr>
+            <tr>
+              <td>Tag</td>
+              <td>
+                <span class="tag tag-create">Create</span>
+                <span class="tag tag-11">Apply to Post</span>
+                <span class="tag tag-11">Remove from Post</span>
+              </td>
+              <td>Tag creation: author or admin</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout callout-tip">
+      <div class="callout-label">API Mapping</div>
+      <p>Create → <code>POST</code> &nbsp;·&nbsp; Read → <code>GET</code> &nbsp;·&nbsp; Update → <code>PUT/PATCH</code> &nbsp;·&nbsp; Delete → <code>DELETE</code> &nbsp;·&nbsp; Transition → <code>POST /action</code></p>
+    </div>
+  </section>
+
+  <!-- ░░ ATTRIBUTES ░░ -->
+  <section id="attributes" class="section">
+    <div class="phase-badge" style="background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.3)">Phase 4 · Attributes</div>
+    <h2>Attributes</h2>
+    <p>Attributes are the properties of each object. They become your database columns, your API response fields, and your component props.</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Five Attribute Categories</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Description</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Core</strong></td><td>Essential identity — the object doesn't make sense without these</td><td>title, name, email</td></tr>
+            <tr><td><strong>Descriptive</strong></td><td>Additional user-facing information</td><td>body, bio, description, thumbnail</td></tr>
+            <tr><td><strong>System</strong></td><td>Auto-managed metadata, not user-editable</td><td>id, created_at, updated_at</td></tr>
+            <tr><td><strong>Relational</strong></td><td>Foreign keys or links to related objects</td><td>author_id, category_id, post_id</td></tr>
+            <tr><td><strong>Computed</strong></td><td>Derived from other data, not stored directly</td><td>comment_count, read_time, total_price</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:14px">Example: Post Object Attributes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Attribute</th><th>Type</th><th>Category</th><th>Required</th></tr></thead>
+          <tbody>
+            <tr><td>id</td><td>UUID</td><td>System</td><td>✓ Auto</td></tr>
+            <tr><td>title</td><td>VARCHAR(255)</td><td>Core</td><td>✓</td></tr>
+            <tr><td>slug</td><td>VARCHAR(255)</td><td>Core</td><td>✓ Auto-gen</td></tr>
+            <tr><td>body</td><td>TEXT</td><td>Descriptive</td><td>—</td></tr>
+            <tr><td>excerpt</td><td>VARCHAR(500)</td><td>Descriptive</td><td>—</td></tr>
+            <tr><td>status</td><td>ENUM(draft, published, archived)</td><td>System</td><td>✓ Default: draft</td></tr>
+            <tr><td>author_id</td><td>UUID → users.id</td><td>Relational</td><td>✓</td></tr>
+            <tr><td>category_id</td><td>UUID → categories.id</td><td>Relational</td><td>—</td></tr>
+            <tr><td>published_at</td><td>TIMESTAMP</td><td>System</td><td>—</td></tr>
+            <tr><td>created_at</td><td>TIMESTAMP</td><td>System</td><td>✓ Auto</td></tr>
+            <tr><td>comment_count</td><td>INTEGER</td><td>Computed</td><td>— Derived</td></tr>
+            <tr><td>read_time_minutes</td><td>INTEGER</td><td>Computed</td><td>— Derived</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-label">Attribute Overload Signal</div>
+      <p>If an attribute has its own attributes, it's probably a separate object. Example: if "address" needs street, city, zip, country — Address should be its own object.</p>
+    </div>
+  </section>
+
+  <!-- ░░ PROMPT BUILDER ░░ -->
+  <section id="prompts" class="section">
+    <h2>Prompt Builder</h2>
+    <p>Use this builder to generate ready-to-use prompts for your AI tool. Copy and paste directly into Claude, ChatGPT, Cascade, or any other assistant with the skill installed.</p>
+
+    <div class="prompt-builder">
+      <label>What are you building?</label>
+      <input type="text" id="product" placeholder="e.g. A freelance marketplace, a recipe app, an LMS platform..." />
+
+      <label>Which ORCA phase do you want to focus on?</label>
+      <select id="phase">
+        <option value="full">Full ORCA — all four phases</option>
+        <option value="objects">Phase 1 only — identify objects</option>
+        <option value="relationships">Phase 2 only — map relationships</option>
+        <option value="ctas">Phase 3 only — define CTAs</option>
+        <option value="attributes">Phase 4 only — specify attributes</option>
+        <option value="diagram">Generate Mermaid diagram</option>
+        <option value="database">Generate database schema</option>
+        <option value="api">Generate API endpoint map</option>
+      </select>
+
+      <label>Output format preferences</label>
+      <select id="format">
+        <option value="tables">Markdown tables (default)</option>
+        <option value="json">JSON structure</option>
+        <option value="sql">SQL schema</option>
+        <option value="mermaid">Mermaid diagram</option>
+        <option value="brief">Brief summary only</option>
+      </select>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="buildPrompt()">✨ Generate Prompt</button>
+        <button class="btn btn-ghost" onclick="copyPrompt()">📋 Copy Prompt</button>
+      </div>
+
+      <div class="prompt-output" id="promptOutput">Your prompt will appear here...</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 style="margin-bottom:16px">Starter Prompts</h2>
+
+    <div class="card" style="cursor:pointer" onclick="copyText('Apply OOUX principles to my product. Start with Phase 0 discovery — ask me questions about what I\'m building before identifying any objects.')">
+      <div class="card-header">
+        <div class="icon-box icon-tip">🚀</div>
+        <h3>Full Discovery Flow</h3>
+      </div>
+      <p>"Apply OOUX principles to my product. Start with Phase 0 discovery — ask me questions about what I'm building before identifying any objects."</p>
+      <small style="color:var(--muted)">Click to copy</small>
+    </div>
+
+    <div class="card" style="cursor:pointer" onclick="copyText('I have a PRD for [your product]. Scan it for nouns, then classify them as Core, Supporting, or Reference objects. Ignore any UI nouns like screens, modals, or dashboards.')">
+      <div class="card-header">
+        <div class="icon-box icon-o">📄</div>
+        <h3>PRD Object Extraction</h3>
+      </div>
+      <p>"I have a PRD for [your product]. Scan it for nouns, then classify them as Core, Supporting, or Reference objects. Ignore any UI nouns like screens, modals, or dashboards."</p>
+      <small style="color:var(--muted)">Click to copy</small>
+    </div>
+
+    <div class="card" style="cursor:pointer" onclick="copyText('For each object in [your system], map all relationships with cardinality (1:1, 1:M, M:M). Include what happens to child objects when the parent is deleted. Output as a table and a Mermaid diagram.')">
+      <div class="card-header">
+        <div class="icon-box icon-r">🔗</div>
+        <h3>Relationship Mapping</h3>
+      </div>
+      <p>"For each object in [your system], map all relationships with cardinality (1:1, 1:M, M:M). Include what happens to child objects when the parent is deleted. Output as a table and a Mermaid diagram."</p>
+      <small style="color:var(--muted)">Click to copy</small>
+    </div>
+
+    <div class="card" style="cursor:pointer" onclick="copyText('Generate a complete SQL schema based on this ORCA model. Map Objects to tables, Attributes to columns, and Relationships to foreign keys or junction tables. Include system attributes (id, created_at, updated_at).')">
+      <div class="card-header">
+        <div class="icon-box icon-a">🗄️</div>
+        <h3>Database Schema</h3>
+      </div>
+      <p>"Generate a complete SQL schema based on this ORCA model. Map Objects to tables, Attributes to columns, and Relationships to foreign keys or junction tables."</p>
+      <small style="color:var(--muted)">Click to copy</small>
+    </div>
+  </section>
+
+  <!-- ░░ FULL EXAMPLE ░░ -->
+  <section id="example" class="section">
+    <h2>Full Example: Task Management App</h2>
+    <p>A complete ORCA breakdown for a simple project and task management tool (think: Asana lite).</p>
+
+    <div class="card">
+      <div class="phase-badge" style="background:rgba(99,102,241,.1);color:#818cf8;border:1px solid rgba(99,102,241,.3);margin-bottom:14px">Objects</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>Type</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>Project</td><td><span class="tag tag-core">Core</span></td><td>A collection of Tasks toward a goal</td></tr>
+            <tr><td>Task</td><td><span class="tag tag-core">Core</span></td><td>An individual unit of work</td></tr>
+            <tr><td>User</td><td><span class="tag tag-core">Core</span></td><td>A person with an account</td></tr>
+            <tr><td>Comment</td><td><span class="tag tag-supporting">Supporting</span></td><td>A message attached to a Task</td></tr>
+            <tr><td>Attachment</td><td><span class="tag tag-supporting">Supporting</span></td><td>A file linked to a Task</td></tr>
+            <tr><td>Label</td><td><span class="tag tag-supporting">Supporting</span></td><td>A colored tag for Task organization</td></tr>
+            <tr><td>Status</td><td><span class="tag tag-reference">Reference</span></td><td>Workflow state (To Do, In Progress, Done)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="phase-badge" style="background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.3);margin-bottom:14px">Relationships</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object A</th><th>Relationship</th><th>Object B</th><th>Cardinality</th></tr></thead>
+          <tbody>
+            <tr><td>Project</td><td>contains many</td><td>Task</td><td><span class="tag tag-1m">1:M</span></td></tr>
+            <tr><td>User</td><td>is assigned to many</td><td>Task</td><td><span class="tag tag-mm">M:M</span></td></tr>
+            <tr><td>Task</td><td>has many</td><td>Comment</td><td><span class="tag tag-1m">1:M</span></td></tr>
+            <tr><td>Task</td><td>has many</td><td>Attachment</td><td><span class="tag tag-1m">1:M</span></td></tr>
+            <tr><td>Task</td><td>tagged with many</td><td>Label</td><td><span class="tag tag-mm">M:M</span></td></tr>
+            <tr><td>Task</td><td>has one</td><td>Status</td><td><span class="tag tag-1m">1:M</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="phase-badge" style="background:rgba(6,182,212,.1);color:#22d3ee;border:1px solid rgba(6,182,212,.3);margin-bottom:14px">CTAs</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Object</th><th>CTAs</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Project</td>
+              <td>
+                <span class="tag tag-create">Create</span>
+                <span class="tag tag-read">View</span>
+                <span class="tag tag-update">Edit</span>
+                <span class="tag tag-delete">Archive</span>
+                <span class="tag tag-11">Invite Members</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Task</td>
+              <td>
+                <span class="tag tag-create">Create</span>
+                <span class="tag tag-read">View</span>
+                <span class="tag tag-update">Edit</span>
+                <span class="tag tag-delete">Delete</span>
+                <span class="tag tag-transition">Complete</span>
+                <span class="tag tag-11">Assign</span>
+                <span class="tag tag-11">Label</span>
+              </td>
+            </tr>
+            <tr>
+              <td>Comment</td>
+              <td>
+                <span class="tag tag-create">Post</span>
+                <span class="tag tag-update">Edit</span>
+                <span class="tag tag-delete">Delete</span>
+                <span class="tag tag-11">React</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="phase-badge" style="background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.3);margin-bottom:14px">Mermaid Diagram</div>
+      <pre><code><span class="kw">graph</span> LR
+  <span class="ty">Project</span>[📁 Project] <span class="op">-->|</span><span class="str">contains many</span><span class="op">|</span> <span class="ty">Task</span>[✅ Task]
+  <span class="ty">User</span>[👤 User] <span class="op">-->|</span><span class="str">assigned to</span><span class="op">|</span> <span class="ty">Task</span>
+  <span class="ty">Task</span> <span class="op">-->|</span><span class="str">has many</span><span class="op">|</span> <span class="ty">Comment</span>[💬 Comment]
+  <span class="ty">Task</span> <span class="op">-->|</span><span class="str">has many</span><span class="op">|</span> <span class="ty">Attachment</span>[📎 Attachment]
+  <span class="ty">Task</span> <span class="op">-->|</span><span class="str">tagged with</span><span class="op">|</span> <span class="ty">Label</span>[🏷️ Label]
+  <span class="ty">Task</span> <span class="op">-->|</span><span class="str">has one</span><span class="op">|</span> <span class="ty">Status</span>[🔵 Status]</code></pre>
+    </div>
+
+    <div class="card">
+      <div class="phase-badge" style="background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.3);margin-bottom:14px">Database Schema</div>
+      <pre><code><span class="cm">-- Core objects become tables</span>
+<span class="kw">CREATE TABLE</span> <span class="ty">projects</span> (
+  id          <span class="fn">UUID</span> <span class="kw">PRIMARY KEY</span>,
+  name        <span class="fn">VARCHAR</span>(255) <span class="kw">NOT NULL</span>,
+  description <span class="fn">TEXT</span>,
+  owner_id    <span class="fn">UUID</span> <span class="kw">REFERENCES</span> users(id),
+  created_at  <span class="fn">TIMESTAMP</span> <span class="kw">DEFAULT</span> NOW()
+);
+
+<span class="kw">CREATE TABLE</span> <span class="ty">tasks</span> (
+  id          <span class="fn">UUID</span> <span class="kw">PRIMARY KEY</span>,
+  title       <span class="fn">VARCHAR</span>(255) <span class="kw">NOT NULL</span>,
+  description <span class="fn">TEXT</span>,
+  status_id   <span class="fn">UUID</span> <span class="kw">REFERENCES</span> statuses(id),
+  project_id  <span class="fn">UUID</span> <span class="kw">REFERENCES</span> projects(id),
+  due_date    <span class="fn">DATE</span>,
+  created_at  <span class="fn">TIMESTAMP</span> <span class="kw">DEFAULT</span> NOW()
+);
+
+<span class="cm">-- M:M becomes a junction table</span>
+<span class="kw">CREATE TABLE</span> <span class="ty">task_assignees</span> (
+  task_id     <span class="fn">UUID</span> <span class="kw">REFERENCES</span> tasks(id),
+  user_id     <span class="fn">UUID</span> <span class="kw">REFERENCES</span> users(id),
+  <span class="kw">PRIMARY KEY</span> (task_id, user_id)
+);</code></pre>
+    </div>
+  </section>
+
+  <!-- ░░ MISTAKES ░░ -->
+  <section id="mistakes" class="section">
+    <h2>Common Mistakes to Avoid</h2>
+    <p>These are the most frequent errors when applying OOUX for the first time — whether you're doing it manually or with AI assistance.</p>
+
+    <div class="mistake-grid">
+      <div class="mistake-item">
+        <h4>❌ Action Objects</h4>
+        <p>"Login", "Search", "Checkout" are not objects — they're CTAs. Ask: <em>what noun does this action apply to?</em></p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ UI Nouns</h4>
+        <p>"Dashboard", "Modal", "Settings Page" are screens, not objects. What data is the screen showing? That's your object.</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Vague Names</h4>
+        <p>"Item", "Thing", "Record" are too generic. Objects should have meaningful, domain-specific names like "Invoice" or "Shipment".</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Isolated Objects</h4>
+        <p>Every object must relate to at least one other object. A floating island object is a sign something's wrong with your model.</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Attribute Overload</h4>
+        <p>If an attribute has its own attributes, it's probably a separate object. "Address" with street/city/zip should be its own object.</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Ignoring State</h4>
+        <p>Objects have lifecycles. A Post moves from draft → published → archived. Skipping state transitions leads to missing CTAs.</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Skipping Validation</h4>
+        <p>Always test your model against 2–3 real user scenarios. "A user publishes a post" — does your model support this end-to-end?</p>
+      </div>
+      <div class="mistake-item">
+        <h4>❌ Plural Object Names</h4>
+        <p>Name objects in the singular: "Task" not "Tasks", "User" not "Users". This keeps your model consistent with database conventions.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 style="margin-bottom:16px">Self-Check Questions</h2>
+    <ul class="checklist">
+      <li>Does every object have a meaningful, singular name?</li>
+      <li>Is every object connected to at least one other object?</li>
+      <li>Are all objects nouns (not verbs or UI elements)?</li>
+      <li>Does every attribute belong to exactly one object?</li>
+      <li>Have you mapped cardinality for every relationship?</li>
+      <li>Does every core object have at least Create, View, and Edit CTAs?</li>
+      <li>Have you accounted for all object state transitions?</li>
+      <li>Can you trace a real user scenario end-to-end through the model?</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>OOUX Designer Skill · Open Source · <a href="https://github.com/misternemthbot" target="_blank">github.com/misternemthbot</a></p>
+  <p style="margin-top:8px">Based on the <a href="https://www.ooux.com" target="_blank">OOUX methodology</a> by Sophia Prater</p>
+</footer>
+
+<div class="toast" id="toast">✓ Copied to clipboard</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = document.querySelectorAll('.nav-tab');
+    const map = { overview: 0, objects: 1, relationships: 2, ctas: 3, attributes: 4, prompts: 5, example: 6, mistakes: 7 };
+    if (map[id] !== undefined) tabs[map[id]].classList.add('active');
+  }
+
+  function buildPrompt() {
+    const product = document.getElementById('product').value.trim() || '[your product]';
+    const phase = document.getElementById('phase').value;
+    const format = document.getElementById('format').value;
+
+    const phaseMap = {
+      full: `Apply the full ORCA framework (Objects → Relationships → CTAs → Attributes) to: ${product}.\n\nStart with Phase 0 — ask clarifying questions if needed. Then proceed through all four phases and output:\n1. Object table (Name, Type, Description)\n2. Relationship table + Mermaid diagram\n3. CTA table per object\n4. Attribute table per core object`,
+      objects: `Identify all objects for: ${product}.\n\nScan for nouns, classify each as Core, Supporting, or Reference. Ignore UI nouns (screens, modals, dashboards). Output as a markdown table with columns: Object Name | Type | Description`,
+      relationships: `Map all relationships for the objects in: ${product}.\n\nFor each pair, define the cardinality (1:1, 1:M, M:M), direction, and what happens on delete. Output as a table AND a Mermaid diagram.`,
+      ctas: `Define all CTAs (Calls to Action) for each object in: ${product}.\n\nGroup by: Create, View, Update, Delete/Archive, Transition (state changes), and Relate. Note any role-based restrictions.`,
+      attributes: `Specify attributes for each core object in: ${product}.\n\nFor each attribute include: name, data type, category (Core/Descriptive/System/Relational/Computed), and whether it's required.`,
+      diagram: `Generate a Mermaid diagram showing all objects and relationships for: ${product}.\n\nColor-code: Core objects, Supporting objects, Reference objects. Use labeled edges showing cardinality.`,
+      database: `Generate a SQL schema for: ${product} based on ORCA principles.\n\nMap: Objects → Tables, Attributes → Columns, 1:M Relationships → Foreign Keys, M:M Relationships → Junction tables. Include id, created_at, updated_at on all tables.`,
+      api: `Generate a REST API endpoint map for: ${product} based on ORCA.\n\nMap: Objects → Resources, CTAs → HTTP methods, Relationships → Nested routes. Include request/response shape for each endpoint.`
+    };
+
+    const formatNote = {
+      tables: '',
+      json: '\n\nOutput all structured data as JSON.',
+      sql: '\n\nOutput all schemas as SQL CREATE TABLE statements.',
+      mermaid: '\n\nInclude a Mermaid diagram for the object relationships.',
+      brief: '\n\nKeep the output concise — a brief summary of the most important decisions only.'
+    };
+
+    document.getElementById('promptOutput').textContent = phaseMap[phase] + (formatNote[format] || '');
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('promptOutput').textContent;
+    if (text === 'Your prompt will appear here...') { buildPrompt(); }
+    copyText(document.getElementById('promptOutput').textContent);
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    });
+  }
+</script>
+</body>
+</html>
