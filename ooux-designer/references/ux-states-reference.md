@@ -1,8 +1,8 @@
 # UX States Reference - Object Orientation Approaches
 
-## Overview: "Is System Operational?"
+## Overview: "Is This System Operating?"
 
-This document outlines three distinct approaches to implementing object-oriented UX, each representing different levels of maturity and complexity in how System (or any system) provides actionable recommendations to users.
+This document outlines three distinct approaches to implementing object-oriented UX, each representing different levels of maturity and complexity in how This System (or any system) provides actionable recommendations to users.
 
 ---
 
@@ -21,7 +21,7 @@ OBJECTS ←→ SERVICES
 ```
 
 #### Characteristics
-- **STRUCTURE:** System organizes the Objects and Services into a platform
+- **STRUCTURE:** This System organizes the Objects and Services into a platform
 - **OBJECTS:** Any user needs to be able to understand what we mean by Services and Objects, our ideas
 - **SERVICES:** Any user needs to be able to understand and/or examine my Objects and Essential Services
 
@@ -96,7 +96,7 @@ MANY
 #### Phase Breakdown
 
 **ZERO (EXPLORATORY PHASE)**
-- System recommends a concrete fix (this project) as a fix to a User's issue and how to start
+- This System recommends a concrete fix (this project) as a fix to a User's issue and how to start
 - **Purpose:** Discovery and problem identification
 - **User State:** Exploring, learning, identifying issues
 
@@ -168,15 +168,15 @@ MANY
 ### Hybrid Approaches
 
 You can combine these approaches:
-- **System + Services:** Structural navigation with task-based actions
+- **Platform + Services:** Structural navigation with task-based actions
 - **Services + Phases:** Task-oriented with progressive complexity
-- **All Three:** System structure, service-based tasks, phase-guided journey
+- **All Three:** Platform structure, service-based tasks, phase-guided journey
 
 ---
 
 ## Object States Across Approaches
 
-### System Approach States
+### Platform Approach States
 - **Browsing:** User exploring structure
 - **Viewing:** User examining object details
 - **Selecting:** User choosing objects/services
@@ -196,7 +196,7 @@ You can combine these approaches:
 
 ## UX Patterns by Approach
 
-### System Patterns
+### Platform Patterns
 - **Navigation:** Sidebar with object/service categories
 - **Layout:** Grid or list views of objects
 - **Actions:** View, Browse, Search, Filter
@@ -242,7 +242,7 @@ You can combine these approaches:
 
 ## Transition Strategies
 
-### From System to Services
+### From Platform to Services
 1. Identify most common user tasks
 2. Create task-based entry points
 3. Maintain structural navigation as fallback
@@ -255,7 +255,7 @@ You can combine these approaches:
 4. Implement progressive disclosure
 5. Add phase transition triggers
 
-### From System to Phases
+### From Platform to Phases
 1. Map structural elements to phases
 2. Define user progression criteria
 3. Create phase-appropriate views
@@ -266,7 +266,7 @@ You can combine these approaches:
 
 ## Metrics and Success Indicators
 
-### System Approach
+### Platform Approach
 - Time to find objects/services
 - Navigation depth
 - Search usage
@@ -288,7 +288,7 @@ You can combine these approaches:
 
 ## Common Pitfalls
 
-### System Approach
+### Platform Approach
 - ❌ Too much structural complexity
 - ❌ No clear entry points for tasks
 - ❌ Overwhelming users with options
@@ -308,7 +308,7 @@ You can combine these approaches:
 
 ## Best Practices
 
-1. **Start Simple:** Begin with System approach, evolve to Services, then Phases
+1. **Start Simple:** Begin with Platform approach, evolve to Services, then Phases
 2. **User Research:** Validate which approach fits your users
 3. **Measure Progress:** Track how users move through states
 4. **Provide Escape Hatches:** Let advanced users bypass guided flows
@@ -333,12 +333,12 @@ const userPhase = {
 ```
 
 ### Component Structure
-- System: `<ObjectBrowser>`, `<ServiceCatalog>`
+- Platform: `<ObjectBrowser>`, `<ServiceCatalog>`
 - Services: `<ConfigurationPanel>`, `<ObservationDashboard>`
 - Phases: `<PhaseGuide>`, `<ProgressIndicator>`, `<PhaseSpecificUI>`
 
 ### Routing Strategy
-- System: `/objects/:type`, `/services/:category`
+- Platform: `/objects/:type`, `/services/:category`
 - Services: `/object/:id/configure`, `/object/:id/observe`
 - Phases: `/onboarding`, `/getting-started`, `/solve`, `/manage`
 
@@ -348,7 +348,7 @@ const userPhase = {
 
 The three approaches represent different UX philosophies:
 
-- **System:** "Show me everything, I'll find what I need"
+- **Platform:** "Show me everything, I'll find what I need"
 - **Services:** "Help me do this specific task"
 - **Phases:** "Guide me from beginner to expert"
 
